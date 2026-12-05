@@ -71,7 +71,7 @@ function doPost(e) {
     const ss = SpreadsheetApp.openById(sheetId);
     const sheet = ss.getSheetByName("Enquiries") || ss.getSheets()[0];
     sheet.appendRow([
-      timestamp, requestId, name, email, phone, message,
+      timestamp, sheetText_(requestId), sheetText_(name), sheetText_(email), sheetText_(phone), sheetText_(message),
       marketing ? "YES" : "NO", marketing ? MARKETING_TEXT : "",
       transactional ? "YES" : "NO", transactional ? TRANSACTIONAL_TEXT : "",
       version, "Website enquiry form"
@@ -114,6 +114,11 @@ function doPost(e) {
   }
 }
 
+function sheetText_(value) {
+  const text = String(value == null ? "" : value);
+  return /^[=+\-@\t\r]/.test(text) ? "'" + text : text;
+}
+
 function clean_(value, max) {
   return String(value || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, max);
 }
@@ -125,6 +130,6 @@ function response_(ok, requestId, message) {
     requestId: requestId || "",
     message: message || ""
   }).replace(/</g, "\\u003c");
-  const html = '<!doctype html><html><head><meta charset="utf-8"></head><body><script>window.parent.postMessage(' + payload + ', "*");</script>Submission processed. You may close this frame.</body></html>';
+  const html = '<!doctype html><html><head><meta charset="utf-8"></head><body><script>window.top.postMessage(' + payload + ', "*");</script>Submission processed. You may close this frame.</body></html>';
   return HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }

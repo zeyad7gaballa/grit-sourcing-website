@@ -130,7 +130,7 @@ footer{background:#06172a;color:#d2dce8;padding:24px 0;font-size:12px}.footer-in
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 <script>
 (function(){
- const ENDPOINT="PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+ const ENDPOINT="https://script.google.com/macros/s/AKfycbxS7omXmNm-mi9K1bUH32N4Jq-VgFEm3DbM95bO69ytHjCkp4c7P_g0e3pSk2Ghifsx/exec";
  const form=document.getElementById("enquiry-form"); if(!form)return;
  const status=document.getElementById("form-status"),submit=document.getElementById("submit-enquiry"),frame=document.getElementById("submission-frame");let pendingId=null;
  window.addEventListener("message",function(e){if(e.source!==frame.contentWindow||!e.data||e.data.type!=="grit-enquiry-result"||e.data.requestId!==pendingId)return;submit.disabled=false;if(e.data.ok){status.className="form-status success";status.textContent="Thank you. Your enquiry has been sent. Your text-message preferences, if selected, have been recorded.";form.reset();}else{status.className="form-status error";status.textContent=e.data.message||"We couldn't submit your enquiry. Please email zeyad@gritsourcing.com instead.";}pendingId=null;});

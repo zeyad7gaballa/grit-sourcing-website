@@ -53,6 +53,9 @@ section.content{padding:76px 0}.section-label{color:#1767bd;margin-bottom:8px}h2
 footer{background:#06172a;color:#d2dce8;padding:24px 0;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-links a{color:#c7d1dc;text-decoration:none}.footer-links a:hover{color:#fff}
 @media(max-width:850px){.nav{padding:15px 0;align-items:flex-start;flex-direction:column}.brand img{width:230px;max-width:75vw}nav{gap:16px;flex-wrap:wrap}.hero-content{padding:64px 0}.services-grid{grid-template-columns:1fr 1fr;gap:28px}.service{padding:0 12px;border-right:0}.service:first-child{padding-left:0}.belief-grid,.edge-grid,.contact-grid{grid-template-columns:1fr;gap:32px}.process-grid{grid-template-columns:1fr 1fr}.trust-grid{grid-template-columns:1fr;gap:15px}}
 @media(max-width:520px){.wrap{width:min(var(--max),calc(100% - 32px))}.services-grid,.belief-cards,.process-grid{grid-template-columns:1fr}.service{padding:0}.hero-copy{font-size:16px}.contact-actions .button{width:100%}}
+
+/* A2P enquiry form */
+.contact-form{display:grid;gap:13px;margin-top:18px}.contact-form label.field-label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:5px}.contact-form input,.contact-form textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:14px;color:var(--ink);background:#fff}.contact-form textarea{min-height:105px;resize:vertical}.consent-group{padding:13px;border:1px solid var(--line);border-radius:6px;background:#f8fafc}.consent-option{display:flex;gap:9px;align-items:flex-start;margin:0 0 10px;font-size:12px;line-height:1.55;color:#435166}.consent-option:last-child{margin-bottom:0}.consent-option input{width:auto;margin:3px 0 0;flex:0 0 auto}.consent-note{font-size:11px;color:var(--muted);margin:0}.form-status{font-size:13px;font-weight:650;margin:4px 0 0}.form-status.error{color:#b42318}.form-status.success{color:#147a42}.hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -104,11 +107,34 @@ footer{background:#06172a;color:#d2dce8;padding:24px 0;font-size:12px}.footer-in
 </div></div></section>
 <section class="contact" id="contact"><div class="wrap contact-grid">
 <div><p class="section-label">Let's talk</p><h2>Where is your pipeline<br>losing momentum?</h2><div class="rule"></div><p class="contact-copy">Maybe the list is there, but the calls aren't getting made. Maybe leads need another touch. Maybe your time is better spent negotiating the next deal than chasing the last conversation. Let's look at what's actually happening and see if support would help.</p></div>
-<div class="contact-card"><h3>Choose how you'd like to start</h3><p>Book a short introductory call, or email me if you'd rather explain things in your own words.</p>
+<div class="contact-card"><h3>Send an enquiry</h3><p>Tell us a little about your business and what kind of support you're looking for.</p>
+<form class="contact-form" id="enquiry-form" method="post" target="submission-frame">
+<div><label class="field-label" for="contact-name">Name *</label><input id="contact-name" name="name" autocomplete="name" required maxlength="100"></div>
+<div><label class="field-label" for="contact-email">Business email *</label><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+<div><label class="field-label" for="contact-phone">Mobile phone number</label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+1 555 555 5555"></div>
+<div><label class="field-label" for="contact-message">How can we help? *</label><textarea id="contact-message" name="message" required maxlength="3000"></textarea></div>
+<div class="consent-group">
+<label class="consent-option"><input type="checkbox" name="marketingConsent" value="yes"><span><strong>Optional marketing messages:</strong> I agree to receive recurring text messages from Grit Sourcing at the number provided, including requested service information and follow-up about Grit Sourcing services. Messages may be sent using an automatic telephone dialing system. Message frequency varies (typically 1–4 messages per month). Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.</span></label>
+<label class="consent-option"><input type="checkbox" name="transactionalConsent" value="yes"><span><strong>Optional service-related messages:</strong> I agree to receive text messages from Grit Sourcing about my appointments, invoices, and active services. Message frequency varies based on my interactions with Grit Sourcing. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.</span></label>
+</div>
+<p class="consent-note">Submitting this form does not sign you up for text messages unless you separately select one or both optional boxes. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">SMS Terms</a>.</p>
+<div class="hp-field" aria-hidden="true"><label for="website-field">Leave this field empty</label><input id="website-field" name="website" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="consentVersion" value="2026-12-05-v1"><input type="hidden" name="requestId" id="request-id">
+<button class="button" type="submit" id="submit-enquiry">Send enquiry</button><p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+</form><iframe name="submission-frame" id="submission-frame" title="Form submission" hidden></iframe>
 <div class="contact-links"><div class="contact-detail">✉ <a href="mailto:zeyad@gritsourcing.com?subject=Grit%20Sourcing%20Inquiry">zeyad@gritsourcing.com</a></div><div class="contact-detail">☎ <a href="tel:+12817839093">+1 (281) 783-9093 <small>(calls only)</small></a></div></div>
-<div class="contact-actions"><a class="button" href="https://calendar.app.google/36hpdhNxmj4kkyzQ7">Book an introductory call <span aria-hidden="true">→</span></a><a class="button email" href="mailto:zeyad@gritsourcing.com?subject=Grit%20Sourcing%20Inquiry">Email instead</a></div>
-</div></div></section>
+<div class="contact-actions"><a class="button email" href="https://calendar.app.google/36hpdhNxmj4kkyzQ7">Book an introductory call</a></div>
+</div></div></div></section>
 </main>
 <footer><div class="wrap footer-inner"><div><strong>GRIT SOURCING</strong> &nbsp;|&nbsp; People. Processes. Property Growth.</div><div class="footer-links"><a href="#services">Services</a><a href="#beliefs">What We Believe</a><a href="#contact">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></div><div>© <span id="year"></span> Grit Sourcing</div></div></footer>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>
+(function(){
+ const ENDPOINT="https://script.google.com/macros/s/AKfycbxS7omXmNm-mi9K1bUH32N4Jq-VgFEm3DbM95bO69ytHjCkp4c7P_g0e3pSk2Ghifsx/exec";
+ const form=document.getElementById("enquiry-form"); if(!form)return;
+ const status=document.getElementById("form-status"),submit=document.getElementById("submit-enquiry"),frame=document.getElementById("submission-frame");let pendingId=null;
+ window.addEventListener("message",function(e){if(e.source!==frame.contentWindow||!e.data||e.data.type!=="grit-enquiry-result"||e.data.requestId!==pendingId)return;submit.disabled=false;if(e.data.ok){status.className="form-status success";status.textContent="Thank you. Your enquiry has been sent. Your text-message preferences, if selected, have been recorded.";form.reset();}else{status.className="form-status error";status.textContent=e.data.message||"We couldn't submit your enquiry. Please email zeyad@gritsourcing.com instead.";}pendingId=null;});
+ form.addEventListener("submit",function(e){if(ENDPOINT.indexOf("https://script.google.com/macros/s/")!==0){e.preventDefault();status.className="form-status error";status.textContent="The enquiry form is being configured. Please email zeyad@gritsourcing.com for now.";return;}const wantsSms=form.querySelector("[name=marketingConsent]").checked||form.querySelector("[name=transactionalConsent]").checked;const phone=form.querySelector("[name=phone]");if(wantsSms&&!phone.value.trim()){e.preventDefault();phone.setCustomValidity("Enter a mobile number if you want to receive text messages.");phone.reportValidity();phone.addEventListener("input",()=>phone.setCustomValidity(""),{once:true});return;}e.preventDefault();pendingId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+String(Math.random()).slice(2);document.getElementById("request-id").value=pendingId;form.action=ENDPOINT;submit.disabled=true;status.className="form-status";status.textContent="Sending your enquiry…";form.submit();});
+})();
+</script>
 </body></html>

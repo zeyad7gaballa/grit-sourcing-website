@@ -62,6 +62,10 @@ function doPost(e) {
     if (!sheetId) throw new Error("Run setup() before accepting enquiries.");
     const marketing = p.marketingConsent === "yes";
     const transactional = p.transactionalConsent === "yes";
+    if ((marketing || transactional) && !phone) {
+      cache.remove(cacheKey);
+      return response_(false, requestId, "Please provide a mobile number if you select SMS consent.");
+    }
     const version = clean_(p.consentVersion || CONFIG.consentVersion, 50);
     const timestamp = new Date();
     const ss = SpreadsheetApp.openById(sheetId);

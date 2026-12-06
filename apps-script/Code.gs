@@ -38,6 +38,28 @@ function setup() {
   return ss.getUrl();
 }
 
+function doGet(e) {
+  const p = (e && e.parameter) ? e.parameter : {};
+  const requestId = String(p.status || "").slice(0, 100);
+  const callback = String(p.callback || "");
+  if (!requestId || callback !== "gritA2pStatusCallback") {
+    return ContentService.createTextOutput("/* invalid status request */").setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  const key = "result_" + requestId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 80);
+  const cached = CacheService.getScriptCache().get(key);
+  const result = cached ? JSON.parse(cached) : { requestId: requestId, state: "pending" };
+  return ContentService.createTextOutput(callback + "(" + JSON.stringify(result) + ");")
+    .setMimeType(ContentService.MimeType.JAVASCRIPT);
+}
+
+function saveResult_(requestId, ok, message) {
+  if (!requestId) return;
+  const key = "result_" + String(requestId).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 80);
+  CacheService.getScriptCache().put(key, JSON.stringify({
+    requestId: requestId, state: "complete", ok: !!ok, message: message || ""
+  }), 21600);
+}
+
 function doPost(e) {
   const p = (e && e.parameter) ? e.parameter : {};
   const requestId = String(p.requestId || "").slice(0, 100);
@@ -106,6 +128,7 @@ function doPost(e) {
       replyTo: email,
       name: "Grit Sourcing Website"
     });
+    saveResult_(requestId, true, "Thank you. Your enquiry has been sent. Your text-message preferences, if selected, have been recorded.");
     return response_(true, requestId, "Enquiry received.");
   } catch (err) {
     cache.remove(cacheKey);
